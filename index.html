@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<head>
+    <title>Digital Clock</title>
+    <style>
+        body {
+            margin:0;
+            height: 100vh;
+            display: flex;			/*align elements*/
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+	   background-image:url("earth.jpg");
+            color: red;
+            font-family: Arial, sans-serif;
+        }
+        #clock {
+            font-size: 80px;
+            font-weight: italic;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 10px;  //inner space
+            font-size: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="clock">00:00:00</div>		
+    <button onclick="toggleFormat()">
+             Switch to 12 Hours
+    </button>
+    <script>
+        let is24Hour = true;
+        function updateClock() {
+            const now = new Date();      //don't change date
+            let hours = now.getHours();    //change the current hours
+            let minutes = now.getMinutes();  //change the current minutes
+            let seconds = now.getSeconds(); //change the current seconds
+            let session = ""; //AM or PM
+            if (!is24Hour) {
+                session = hours >= 12 ? " PM" : " AM";
+                hours = hours % 12 || 12;
+            }
+            hours = String(hours).padStart(2, '0');			//padstart---extra characters add
+            minutes = String(minutes).padStart(2, '0');
+            seconds = String(seconds).padStart(2, '0');
+            document.getElementById("clock").innerHTML =			//dynamicaly update the values
+                `${hours}:${minutes}:${seconds}${session}`;			//scombine the elements
+        }
+        function toggleFormat() {
+            is24Hour = !is24Hour;
+            document.querySelector("button").innerText =
+                is24Hour
+                ? "Switch to 12 Hours"
+                : "Switch to 24 Hours";
+            updateClock();
+        }
+        updateClock();
+        setInterval(updateClock, 1000);		//update the clock every seconds
+    </script>
+</body>
+</html>
